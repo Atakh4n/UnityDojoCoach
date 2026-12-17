@@ -3,6 +3,24 @@
 Dojo Core v0.1 is a small .NET 10 CLI for practicing C#. It reads authored challenges and
 stores local progress. It never reads, edits, builds, or repairs `StudentWork/` exercises.
 
+## What it demonstrates
+
+- **Curriculum as data:** JSON challenge files define the exercise and four progressive hints.
+- **Explicit state transitions:** the CLI tracks the active challenge and completed exercises locally.
+- **Safe progress handling:** read-only status, preserved progress on failed saves, and isolated automated tests.
+
+## 60-second walkthrough
+
+With the .NET 10 SDK installed, run the following from the repository root in a fresh checkout. The first `status` is read-only; `next` and `hint` update local progress.
+
+```powershell
+dotnet run --project src/Dojo/Dojo.csproj -- status
+dotnet run --project src/Dojo/Dojo.csproj -- next
+dotnet run --project src/Dojo/Dojo.csproj -- hint
+```
+
+The first exercise, [PlayerHealth](curriculum/csharp/001-first-steps.json), asks learners to keep health within valid bounds. The first hint asks what callers can observe versus what the class should control. It does not give the solution.
+
 ## Run locally
 
 Install the .NET 10 SDK for development. From the repository root:
